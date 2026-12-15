@@ -89,11 +89,11 @@ exemplars_summary <- exemplars_summary %>%
 
 ```
 
-```{r neilsen range}
+```{r Nielsen range}
 #| echo: false
 
 # This data is kept in here to be used in both the manuscript and the appendix. 
-# Neilsen set
+# Nielsen set
 conversion_value_ranges <- list(
   "morphine" = c(2),
   "fentanyl" = c(100,150, 200, 300),
@@ -154,7 +154,7 @@ papers_grid_summary <- plot_data %>%
 
 For each paper where group average doses of each opioid were described, these were extracted. If only median values were provided, an estimated mean was calculated using Wan's 2014 approximation ($\hat{d_i} = \frac{Q_1 + M + Q_3}{3}$ ) to preserve the linearity with in the arithmetic mean.[@wanEstimatingSampleMean2014] Where opioid routes where not provided then IV was assumed and where conversion values were not provided, the Nielsen set was used.[@nielsenSynthesisOralMorphine2016] 
 
-The group mean of total opioid burden reported by the paper was extracted. Then using the mean doses and the conversion values provided, the group mean was calculated independently. Following this, all possible group means were calculated by applying each of the possible values provided in Table 1 of Neilsens Conversion set (summarised in @tbl-conversion-ranges), as the range of plausible conversion values an author may use @nielsenSynthesisOralMorphine2016.
+The group mean of total opioid burden reported by the paper was extracted. Then using the mean doses and the conversion values provided, the group mean was calculated independently. Following this, all possible group means were calculated by applying each of the possible values provided in Table 1 of Nielsens Conversion set (summarised in @tbl-conversion-ranges), as the range of plausible conversion values an author may use @nielsenSynthesisOralMorphine2016.
 
 ```{r}
 #| label: tbl-conversion-ranges
@@ -238,7 +238,7 @@ ggplot(heatmap_data, aes(y = Opioid.proportions.within.group, x = Opioid.convers
 
 ### Impact of varying conversion values on studies
 
-@tbl-lit-summary details the `r length(unique(exemplars_summary$Ref))` studies where opioid proportions could be recovered. Of note, only Baran cited a opioid conversion set,[@baranoOptimizingAnalgesiaMinimally2025] all other authors did not describe which value sets were used. Two studies were randomised controlled trials (RCT), whilst the remainder were retrospective cohort studies. With regards to the interventions analysed, in this subset, all were concerning analgesia either during or after the surgical procedure and were classed as anesthesia interventions. 
+@tbl-lit-summary details the `r length(unique(exemplars_summary$Ref))` studies where opioid proportions could be recovered. Of note, only Baran cited a opioid conversion set,[@baranOptimizingAnalgesiaMinimally2025] all other authors did not describe which value sets were used. Two studies were randomised controlled trials (RCT), whilst the remainder were retrospective cohort studies. With regards to the interventions analysed, in this subset, all were concerning analgesia either during or after the surgical procedure and were classed as anesthesia interventions. 
 
 ```{r}
 #| label: tbl-lit-summary
@@ -307,9 +307,9 @@ tbl %>%
 ```
 
 
-@tbl-lit-summary-outcomes provides three sets of results for the studies detailed. The first is the study reported outcomes, this is the mean total opioid burden for the control and intervention groups. From this an observed difference is calculated with a percentage change from the control. The second column set is the de-novo calculation, by using the mean dose of each opioid within each group and conversion set provided (or Neilsens if not) to attempt to calculate the control and intervention group means. From these de-novo estimates a second difference of the treatment group was calculated. 
+@tbl-lit-summary-outcomes provides three sets of results for the studies detailed. The first is the study reported outcomes, this is the mean total opioid burden for the control and intervention groups. From this an observed difference is calculated with a percentage change from the control. The second column set is the de-novo calculation, by using the mean dose of each opioid within each group and conversion set provided (or Nielsens if not) to attempt to calculate the control and intervention group means. From these de-novo estimates a second difference of the treatment group was calculated. 
 
-Finally, regardless of the conversion sets used, the de-novo calculation was repeated across the possible grid values of the Neilsen conversion set. The minimum and maximum possible differences were then extracted. 
+Finally, regardless of the conversion sets used, the de-novo calculation was repeated across the possible grid values of the Nielsen conversion set. The minimum and maximum possible differences were then extracted. 
 
 ```{r}
 #| label: tbl-lit-summary-outcomes
@@ -365,9 +365,9 @@ exemplars_summary_table %>%
   )
 ```
 
-This table highlights the difficulty in re-calculating the total opioid burdens that the authors have produced. This is likely due to a number of assumptions as details in the methods such as estimating mean values from medians and assuming medication routes. Only one study, Fedorka 2025, showed no sensitivity to the conversion value set used.[@fedorkacjLiposomalBupivacaineBupivacaine2025] This is because, in the RCT only oxycodone was used in the post-operative period, as so whilst the group estimates may vary, the treatment effect percentage is fixed at 10%.  
+This table highlights the difficulty in re-calculating the total opioid burdens that the authors have produced. This is likely due to a number of assumptions as details in the methods such as estimating mean values from medians and assuming medication routes. Only one study, Fedorka 2025, showed no sensitivity to the conversion value set used.[@fedorkaLiposomalBupivacaineBupivacaine2026] This is because, in the RCT only oxycodone was used in the post-operative period, as so whilst the group estimates may vary, the treatment effect percentage is fixed at 10%.  
 
-@fig-lit-outcomes demonstrates the reported difference in opioid burden (red cross) compared to the de-novo calculated difference (green cross). When the the grid search of the possible combinations of the values used by Neilsen was performed, the minimum and maximum values are demonstrated by the orange whiskers.
+@fig-lit-outcomes demonstrates the reported difference in opioid burden (blue cross) compared to the de-novo calculated difference (orange diamond). When the the grid search of the possible combinations of the values used by Nielsen was performed, the minimum and maximum values are demonstrated by the orange whiskers.
 
 ```{r}
 #| label: fig-lit-outcomes
@@ -432,7 +432,7 @@ carter_range <- gen_study %>% filter(study == "Carter 2025") %>% pull(range_pp)
 
 In our analysis we hoped to estimate the number of studies published would have a measurement bias and to what extent. Unfortunately, we found it is not possible to estimate this if the doses of each medication is not provided by the authors. Of the `r n_lit_data` eligible studies we found only 5 studies (with a total of 6 outcomes) were these drug mean doses were reported. 
 
-Of these 5 studies, two were RCT's and the remaining 3 cohort studies. We found only one study was not susceptible to bias in relative terms, as only a single opioid, oxycodone, was used.[@fedorkacjLiposomalBupivacaineBupivacaine2025] Across the Nielsen values, the relative treatment effect varied by `r round(baran_range, 1)` percentage points (Baran 2025) to `r round(carter_range, 1)` percentage points (Carter 2025).[@baranoOptimizingAnalgesiaMinimally2025; @cartermInpatientMultimodalPain2025] Of the `r lit_data %>% filter(trimws(Study.type) == "RCT") %>% nrow()` RCTs sampled, one of the two that could be assessed (Baran 2025) used more than one opioid with an imbalance between groups; the remaining `r lit_data %>% filter(trimws(Study.type) == "RCT") %>% nrow() - 2` could not be assessed.
+Of these 5 studies, two were RCT's and the remaining 3 cohort studies. We found only one study was not susceptible to bias in relative terms, as only a single opioid, oxycodone, was used.[@fedorkaLiposomalBupivacaineBupivacaine2026] Across the Nielsen values, the relative treatment effect varied by `r round(baran_range, 1)` percentage points (Baran 2025) to `r round(carter_range, 1)` percentage points (Carter 2025).[@baranOptimizingAnalgesiaMinimally2025; @carterInpatientMultimodalPain2025] Of the `r lit_data %>% filter(trimws(Study.type) == "RCT") %>% nrow()` RCTs sampled, one of the two that could be assessed (Baran 2025) used more than one opioid with an imbalance between groups; the remaining `r lit_data %>% filter(trimws(Study.type) == "RCT") %>% nrow() - 2` could not be assessed.
 
 Of the 5 assessable studies, 4 (80%) were at risk of measurement bias. As these studies were selected by their reporting practice, this should not be generalised to all comparative studies, and there are a number of further significant caveats. Without reporting of the breakdown of opioid doses we cannot assess the combination of opioids used to generate the TOB metric. Given the low rate of reporting and small subset of literature screened we were not able to find any studies were substituting the conversion values would invert the treatment effects. As the minimally important clinical difference was not collected we were not able to assess if the range would cross this threshold. 
 

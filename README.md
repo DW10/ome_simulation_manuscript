@@ -4,7 +4,7 @@ This repo is a file store and version control for a manuscript on the bias withi
 
 > ## Submission status
 >
-> This paper is currently being drafted and has not been submitted
+> This paper is currently under peer review at the BJA.
 
 ## How to run
 

@@ -51,8 +51,9 @@ local function build(meta)
     return aff_num[text]
   end
 
-  local author_inlines, corresponding = pandoc.Inlines({}), {}
+  local author_inlines, corresponding, orcids = pandoc.Inlines({}), {}, {}
   for i, a in ipairs(as_list(meta.authors or meta.author)) do
+    if a.orcid then table.insert(orcids, { author_name(a), str(a.orcid) }) end
     local marks = {}
     for _, ref in ipairs(as_list(a.affiliations)) do
       local key = type(ref) == "table" and ref.ref and str(ref.ref) or nil
@@ -92,6 +93,11 @@ local function build(meta)
         pandoc.Link(str(a.email), "mailto:" .. str(a.email)) })
     end
     blocks:insert(pandoc.Para(line))
+  end
+  for _, o in ipairs(orcids) do
+    local url = "https://orcid.org/" .. o[2]
+    blocks:insert(pandoc.Para({ pandoc.Str(o[1] .. ":"), pandoc.Space(),
+      pandoc.Str("ORCID"), pandoc.Space(), pandoc.Link(url, url) }))
   end
 
   local kw = {}
